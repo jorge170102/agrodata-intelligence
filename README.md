@@ -1,23 +1,41 @@
-# AgroData Intelligence
+# AgroData Intelligence · v1.1
 
-Prototipo independiente de monitoreo vitivinícola, ganadero e industrial, con datos completamente sintéticos. No representa información, infraestructura ni parámetros reales de ninguna empresa.
+Prueba de concepto independiente de monitoreo vitivinícola, ganadero e industrial, desarrollada para ilustrar el aprovechamiento de datos productivos. Todos los datos son sintéticos; no representa información ni infraestructura real de una empresa.
 
-## Demostración
+**Demo:** https://jorge170102.github.io/agrodata-intelligence/
 
-- Tres dashboards con métricas, filtros de fuente y periodo, tendencias y exportación CSV.
-- Estado de fuentes calculado a partir de reglas ilustrativas.
-- Consumo de `data.json` mediante Fetch API; respaldo generado localmente si se abre el HTML sin servidor.
-- Arquitectura conceptual: API → ETL Python → MySQL → BI → analítica predictiva.
-- Interfaz adaptable a escritorio y móvil. No requiere librerías externas, claves ni servidor de aplicación.
+## Funcionalidades
 
-## Ejecutar
+- Resumen ejecutivo con indicadores consolidados, nueve fuentes, 756 lecturas y alertas de última lectura.
+- Dashboards de vitivinicultura, ganadería y equipos PLC: selección de fuente, período histórico (1, 7 o 14 días), variable del gráfico y exportación CSV de la selección.
+- Historial de lecturas que activan reglas ilustrativas, con fecha, origen y condición.
+- Auditoría de calidad: validación de esquema, tipos y rangos básicos, deduplicación por fuente e instante, ordenamiento temporal y detección de intervalos mayores a cuatro horas.
+- Consumo de `data.json` mediante Fetch API, con respaldo sintético local si falla la carga.
+- Arquitectura conceptual de integración: API → ETL Python → MySQL → Power BI o web → analítica predictiva.
+- Diseño adaptable a escritorio y móvil, sin dependencias externas.
 
-Abrir `index.html` en el navegador para usar los datos de respaldo, o servir la carpeta con `python -m http.server 8000` y visitar `http://localhost:8000` para probar la lectura JSON por HTTP.
+## Estructura
 
-## Publicar en GitHub Pages
+```text
+index.html   # Interfaz, CSS, gráficos SVG y lógica JavaScript
+ data.json   # 756 lecturas sintéticas (252 por área)
+ README.md   # Documentación
+```
 
-Crear un repositorio público `agrodata-intelligence`, subir `index.html`, `data.json` y `README.md` en la raíz de la rama `main`. En Settings → Pages, seleccionar Deploy from a branch → main → /(root) → Save. Abrir el enlace publicado por GitHub.
+## Ejecución local
 
-## Alcance y límites
+Desde la carpeta del repositorio:
 
-No hay base de datos MySQL real, servicios Microsoft conectados, entrenamiento de modelos de IA ni control PLC. Las alertas son reglas de ejemplo y no deben usarse como límites productivos. Cualquier automatización física futura debe ser diseñada y validada por especialistas industriales con protecciones independientes.
+```bash
+python -m http.server 8000
+```
+
+Abrir http://localhost:8000. También es posible abrir `index.html` directamente, utilizando el respaldo local cuando el navegador bloquea Fetch desde archivos.
+
+## Publicación
+
+GitHub Pages: rama `main`, carpeta `/ (root)`. Cada cambio publicado en esa rama activa el despliegue configurado.
+
+## Alcance y próximos pasos
+
+Los umbrales y la frecuencia de cuatro horas pertenecen exclusivamente a la demo. Las alertas son reglas, no modelos de aprendizaje automático. No hay conexión a PLC, servicios Microsoft, backend Python ni base de datos MySQL real. Para una solución productiva se requiere levantamiento de fuentes, permisos, ingesta incremental, almacenamiento, monitoreo y validación de indicadores con los responsables del negocio. Cualquier acción sobre maquinaria requiere especialistas, protecciones independientes y validación industrial.
