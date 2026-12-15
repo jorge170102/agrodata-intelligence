@@ -1,4 +1,4 @@
-# AgroData Intelligence · v2.0
+# AgroData Intelligence · v3.0
 
 Prueba de concepto independiente de monitoreo vitivinícola, ganadero e industrial, desarrollada para ilustrar el aprovechamiento de datos productivos. Todos los datos son sintéticos; no representa información ni infraestructura real de una empresa.
 
@@ -14,6 +14,10 @@ Prueba de concepto independiente de monitoreo vitivinícola, ganadero e industri
 - Auditoría de calidad: validación de esquema, tipos y rangos básicos, deduplicación por fuente e instante, ordenamiento temporal y detección de intervalos mayores a cuatro horas.
 - Consumo de `data.json` mediante Fetch API, con respaldo sintético local si falla la carga.
 - Arquitectura conceptual de integración: API → ETL Python → MySQL → Power BI o web → analítica predictiva.
+- Laboratorio predictivo: regresión lineal por fuente y variable, horizonte de 8/12/24 h, evaluación temporal expansiva por bloques de hasta 24 h, MAE y comparación contra persistencia; CSV de validación.
+- Balance energético: estimación kWh por integración de potencia constante entre lecturas, cobertura, horas-equipo, comparación de ventanas y CSV. Excluye intervalos superiores a cuatro horas y no extrapola el último registro.
+- Ingesta API: reproducción local de 84 lotes históricos, respuesta JSON y escenario de inyección de duplicados e inválidos, sin alterar los datos originales.
+- Simulación de revisión humana de una sugerencia energética, sin conexión, comandos, cambios de consignas ni acciones sobre maquinaria.
 - Diseño adaptable a escritorio y móvil, sin dependencias externas.
 
 ## Estructura
@@ -22,6 +26,8 @@ Prueba de concepto independiente de monitoreo vitivinícola, ganadero e industri
 index.html   # Estructura y navegación
 styles.css   # Sistema visual y diseño adaptable
 app.js       # Validación, métricas, gráficos SVG e interacción
+analytics.js # Regresión, evaluación temporal, energía e ingesta
+tests/analytics.test.js # Pruebas unitarias con Node.js
 data.json    # 756 lecturas sintéticas (252 por área)
 README.md    # Documentación
 ```
@@ -36,13 +42,23 @@ python -m http.server 8000
 
 Abrir http://localhost:8000. También es posible abrir `index.html` directamente, utilizando el respaldo local cuando el navegador bloquea Fetch desde archivos.
 
+## Pruebas
+
+Opcionalmente, con Node.js instalado:
+
+```bash
+node --test tests/analytics.test.js
+```
+
+El modelo utiliza horas transcurridas como variable explicativa. La evaluación comienza con el primer 60 % de las muestras y predice bloques cronológicos de hasta 24 h; después amplía el entrenamiento y repite. El MAE se calcula únicamente sobre predicciones fuera de muestra y se compara con una referencia que mantiene la última observación de entrenamiento. El modelo final usa todos los registros para proyectar el horizonte seleccionado. Los datos sintéticos incluyen tendencias diseñadas, por lo que los resultados no prueban generalización a una viña real.
+
 ## Publicación
 
 GitHub Pages: rama `main`, carpeta `/ (root)`. Cada cambio publicado en esa rama activa el despliegue configurado.
 
 ## Alcance y próximos pasos
 
-Los umbrales y la frecuencia de cuatro horas pertenecen exclusivamente a la demo. Las alertas son reglas, no modelos de aprendizaje automático. No hay conexión a PLC, servicios Microsoft, backend Python ni base de datos MySQL real. Para una solución productiva se requiere levantamiento de fuentes, permisos, ingesta incremental, almacenamiento, monitoreo y validación de indicadores con los responsables del negocio. Cualquier acción sobre maquinaria requiere especialistas, protecciones independientes y validación industrial.
+Los umbrales y la frecuencia de cuatro horas pertenecen exclusivamente a la demo. Las alertas son reglas, no modelos de aprendizaje automático. El laboratorio predictivo sí ajusta una regresión lineal sobre datos sintéticos; no es un modelo validado para producción, no ofrece intervalos de confianza calibrados y no determina el fin de fermentación. La ingesta simula lotes en el navegador; no hay endpoint dinámico ni escritura persistente. No hay conexión a PLC, servicios Microsoft, backend Python ni base de datos MySQL real. Para una solución productiva se requiere levantamiento de fuentes, permisos, ingesta incremental, almacenamiento, monitoreo y validación de indicadores con los responsables del negocio. Cualquier acción sobre maquinaria requiere especialistas, protecciones independientes y validación industrial.
 
 ## Referencias de diseño
 
