@@ -1,4 +1,4 @@
-# AgroData Intelligence · v3.0
+# AgroData Intelligence · v4.0
 
 Prueba de concepto independiente de monitoreo vitivinícola, ganadero e industrial, desarrollada para ilustrar el aprovechamiento de datos productivos. Todos los datos son sintéticos; no representa información ni infraestructura real de una empresa.
 
@@ -8,7 +8,8 @@ Prueba de concepto independiente de monitoreo vitivinícola, ganadero e industri
 
 - Centro de operaciones con matriz de nueve fuentes, tendencias de las últimas 18 lecturas, indicadores consolidados y panel de excepciones.
 - Mapa temporal de desviaciones de los últimos 14 días y navegación directa a la fuente seleccionada.
-- Diseño corporativo con navegación horizontal, paleta neutra, prioridad de alertas y adaptación móvil.
+- Centro de operaciones oscuro con tarjetas de indicadores por dominio, composición y minitendencias derivadas de los datos, selector de área y período, gráfico de estado y navegación lateral adaptable.
+- Acceso por clic a áreas y fuentes, con alertas y mapa de desviaciones; diseño responsive para presentación y uso móvil.
 - Dashboards de vitivinicultura, ganadería y equipos PLC: selección de fuente, período histórico (1, 7 o 14 días), variable del gráfico y exportación CSV de la selección.
 - Historial de lecturas que activan reglas ilustrativas, con fecha, origen y condición.
 - Auditoría de calidad: validación de esquema, tipos y rangos básicos, deduplicación por fuente e instante, ordenamiento temporal y detección de intervalos mayores a cuatro horas.
@@ -68,3 +69,4 @@ Los umbrales y la frecuencia de cuatro horas pertenecen exclusivamente a la demo
 - ISA, [ISA-TR101.02-2019 HMI Usability and Performance](https://www.isa.org/standard/isa-tr101-02).
 
 Referencias de jerarquía visual, estados y navegación. La demo no afirma conformidad con ISA-101.
+
